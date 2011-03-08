@@ -6,8 +6,6 @@
 
 # Examples
 
-  feel free to add new examples (even for non-working settings, which will hopefully get fixed then)
-
+  feel free to add new examples (even for non-working settings, which will hopefully get fixed then)  
   - [[GStreamer]]
-
   - [[FFmpeg]]
