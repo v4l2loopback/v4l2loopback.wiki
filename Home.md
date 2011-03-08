@@ -6,4 +6,4 @@ Documentation
 
 Examples
 
-  ...
+  [[GStreamer]]
