@@ -1,7 +1,7 @@
 # creating flash movies using FFmpeg
 
 ## producer
-this is a dummy producer using Gstreamer, forcing the format to I420  
+this is a dummy producer using Gstreamer, forcing the format to I420 (i'm not sure whether this is needed, probably not)  
 ```gst-launch -v videotestsrc ! "video/x-raw-yuv,width=640,height=360,framerate=30/1,format=(fourcc)I420" ! v4l2sink device=/dev/video1```
 
 ## consumer
