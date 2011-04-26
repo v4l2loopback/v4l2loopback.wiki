@@ -12,6 +12,11 @@ it doesn't support uncompressed video, which is what v4l2loopback is using...
 
 
 # feeding the pipe with MPlayer's "yuv4mpeg" output module
-this currently doesn't work, but i wonder whether it should...
+in order to feed the loopback device with MPlayer's "yuv4mpeg" output module, you will need an intermediate program, that pushes the yuv4mpeg stream into the v4l2 device.
+an example for such a module can be found in the examples/ directory; it's called *yuv4mpeg_to_v4l2* and is courtesy by Eric Cooper
+
 ## producer
-```mplayer someVideo.mp4 -vo yuv4mpeg:file=/dev/video1```
+    $ mkfifo /tmp/pipe
+    $ ./yuv4mpeg_to_v4l2 < /tmp/pipe &
+    $ mplayer movie.mp4 -vo yuv4mpeg:file=/tmp/pipe
+
