@@ -13,7 +13,7 @@ if a consumer cannot read your loopback device due to colorspace issues, you sho
     * e.g. when using gstreamer, use something like `ffmpegcolorspace ! video/x-raw-yuv,format=\(fourcc\)YUYV` in your pipeline to convert any video stream to (e.g.) `YUYV` format
     * ideally the producer would support multiple output formats, so you can choose the right one.
     * tell the developers of the producer to include your changes
- * if you cannot modify neither producer not consumer, you could convert the videostream using a helper-device. this is a workaround, don't use it if you can avoid it!
+* if you cannot modify neither producer not consumer, you could convert the videostream using a helper-device. this is a workaround, don't use it if you can avoid it!
     * imagine, the producer can only write an YUY2-stream, but the consumer can only read RGB24-streams.
     * now let's create **2** loopback devices, using `sudo modprobe v4l2loopback devices=2`; let's assume they show up as `/dev/video0` and `dev/video1`
     * tell the producer to write their YUY2-stream to the first loopback device `/dev/video0`
