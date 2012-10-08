@@ -1,6 +1,6 @@
 # Documentation
 
- [[FAQ]]
+ [[FAQ]] Frequencty Asked Questions
 
 
 
