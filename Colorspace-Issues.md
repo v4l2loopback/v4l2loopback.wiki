@@ -1,6 +1,6 @@
 one of the most common causes of trouble with skype and v4l2loopback is, that skype only supports a few selected colorspaces. they probably cannot use [libv4l](http://hansdegoede.livejournal.com/3636.html) for license issues, so they only support a few colorspaces out of the many v4l2 offers (libv4l helps incredibly, as it has converters for all v4l2 formats into a few "well known" ones)
 
-now the v4l2loopback driver passes the colorspace without modification from producer (that is: the application that writes a videostream into the loopback device) to consumer (that is: the application that reads a videostream from the loopback device). if your producer happens to use a colorspace that the consumer (like skype) cannot use, you are out of luck.
+now the v4l2loopback driver passes the colorspace without modification from [[producer]] to [[consumer]]. if your producer happens to use a colorspace that the consumer (like skype) cannot use, you are out of luck.
 v4l2loopback can and will not help you here (i agree with linus torvalds who says that things like colorspace conversion should not be done in kernel-space).
 
 if a consumer cannot read your loopback device due to colorspace issues, you should do:
