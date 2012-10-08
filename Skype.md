@@ -7,4 +7,4 @@ luckily, it seems that things have improved since i last checked, and when i tri
 
 `dev/video1` is my v4l2loopback device, and i'm only using a test-video here.
 
-people found that forcing the colorspace to "YUV2" is important if you want skype to be able to read the video. for an explanation check the [[Colorspaces]] page.
+people found that forcing the colorspace to "YUV2" is important if you want skype to be able to read the video. for an explanation check the [[Colorspaces Issues]] page.
