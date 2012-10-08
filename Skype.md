@@ -3,7 +3,7 @@ now skype has (or had) a somewhat broken v4l2-implementation, which unfortunatel
 
 luckily, it seems that things have improved since i last checked, and when i tried it today (using "skype-4.0.0.8" for Debian/32bit) it worked out-of the box using a video-signal i produced with gstreamer:
 
-`gst-launch videotestsrc ! ffmpegcolorspace ! video/x-raw-yuv,format=\\(fourcc\\)YUY2 ! v4l2sink device=/dev/video1`
+`gst-launch videotestsrc ! ffmpegcolorspace ! video/x-raw-yuv,format=(fourcc)YUY2 ! v4l2sink device=/dev/video1`
 
 `dev/video1` is my v4l2loopback device, and i'm only using a test-video here.
 
