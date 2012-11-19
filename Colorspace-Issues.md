@@ -17,5 +17,5 @@ if a consumer cannot read your loopback device due to colorspace issues, you sho
     * imagine, the producer can only write an YUY2-stream, but the consumer can only read RGB24-streams.
     * now let's create **2** loopback devices, using `sudo modprobe v4l2loopback devices=2`; let's assume they show up as `/dev/video0` and `dev/video1`
     * tell the producer to write their YUY2-stream to the first loopback device `/dev/video0`
-    * use gstreamer to read the YUY2-stream, convert it to RGB24 and write it to the secondary loopback device `/dev/video1`  with something like `gstreamer-launch v4l2src device=/dev/video0 ! ffmpegcolorspace ! video/x-raw-yuv,format=(fourcc)YUY2 ! v4l2sink device=/dev/video1`
+    * use gstreamer to read the YUY2-stream, convert it to RGB24 and write it to the secondary loopback device `/dev/video1`  with something like `gstreamer-launch v4l2src device=/dev/video0 | "video/x-raw-rgb,bpp=24" |  v4l2sink device=/dev/video1`
     * tell the consumer to read the RGB24-stream  from `dev/video1`
