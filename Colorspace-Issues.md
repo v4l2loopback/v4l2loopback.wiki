@@ -10,7 +10,7 @@ if a consumer cannot read your loopback device due to colorspace issues, you sho
     * if you cannot use libv4l, add code to the consumer to deal with the colorspace explicitely
     * tell the developers of the consumer to include your changes
 * modify the producer to generate the desired colorspace.
-    * e.g. when using gstreamer, use something like `ffmpegcolorspace ! video/x-raw-yuv,format=\(fourcc\)YUYV` in your pipeline to convert any video stream to (e.g.) `YUYV` format
+    * e.g. when using gstreamer, use something like `ffmpegcolorspace ! video/x-raw-yuv,format=(fourcc)YUYV` in your pipeline to convert any video stream to (e.g.) `YUYV` format
     * ideally the producer would support multiple output formats, so you can choose the right one.
     * tell the developers of the producer to include your changes
 * if you cannot modify neither producer not consumer, you could convert the videostream using a helper-device. this is a workaround, don't use it if you can avoid it!
