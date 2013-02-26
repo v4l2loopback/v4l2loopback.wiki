@@ -11,13 +11,19 @@ will create 3 loopback devices
 
 Q: How can I use mplayer to write to a v4l2loopback device?
 
-A: Please refer to the [[MPlayer]] examples to see how to do that
+A: Please refer to the [[MPlayer]] examples to see how to do that.
+
+---
+
+Q: How can i use flash video with v4l2loopback devices?
+
+A: Please refer to the [[MPlayer]] examples to see how to do that.
 
 ---
 
 Q: How can i use skype with v4l2loopback devices?
 
-A: Please refer to the [[Skype]] examples to see how to do that
+A: Please refer to the [[Skype]] examples to see how to do that.
 
 ---
 
