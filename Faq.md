@@ -15,7 +15,7 @@ A: Please refer to the [[MPlayer]] examples to see how to do that.
 
 ---
 
-Q: How can i use flash video with v4l2loopback devices?
+Q: How can i use a virtual webcam with flash in a browser with v4l2loopback devices?
 
 A: Please refer to the [[MPlayer]] examples to see how to do that.
 
