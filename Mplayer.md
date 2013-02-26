@@ -28,6 +28,10 @@ to
 
     v.fmt.pix.pixelformat = V4L2_PIX_FMT_YVU420;
 
-and then use the producer above (mplayer with yuv4mpeg).
+and then use the producer above (mplayer with yuv4mpeg) but with the scaling filter to 480:360 pixels. As a one liner:
+
+    videofile=movie.mp4; (yuv4mpeg_to_v4l2 /dev/video0 < /tmp/pipe & ); mplayer $videofile -vf scale=480:360 -vo yuv4mpeg:file=/tmp/pipe
+
+where you replace ```movie.mp4``` with the name of your video file. And replace ```/dev/video0``` with your loopback device.
 
 This was mentioned in https://github.com/umlaeute/v4l2loopback/issues/8
