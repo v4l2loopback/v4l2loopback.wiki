@@ -39,11 +39,11 @@ Use frames as infinite producer:
 ```
 gst-launch -v multifilesrc location=test/%05d.png loop=1 caps="image/png,framerate=30/1" ! pngdec ! ffmpegcolorspace ! "video/x-raw-yuv,format=(fourcc)YUY2" ! videorate ! v4l2sink device=/dev/video1
 ```
-Framerate can be anyone (60, 30, 15, 10, 5, any other).<br/>
+When producing frames to v4l2sink, framerate can differ from framerate of the original video file. It can be set freely (60, 30, 15, 10, 5 or any other). This allows to produce different framerates with the same frame set.<br/>
 Decoding PNG can consume much CPU time. To reduce the load on the processor use raw YUV frames.
 
 ### Separate YUV frames as infinite producer
-Create frames (in this example video file "test.avi" was encoded with huffyuv codec):
+Create frames (in this example video file "test.avi" was encoded with huffyuv codec with 640x480@30):
 ```
 mkdir test
 gst-launch -v filesrc location=test.avi ! avidemux ! ffdec_huffyuv ! ffmpegcolorspace ! "video/x-raw-yuv,width=640,height=480,framerate=30/1,format=(fourcc)YUY2" ! multifilesink location=test/%05d.yuv
@@ -53,7 +53,7 @@ Use frames as infinite producer:
 ```
 gst-launch -v multifilesrc location=test/%05d.yuv loop=1 caps="video/x-raw-yuv,width=640,height=480,framerate=30/1,format=(fourcc)YUY2" ! videorate ! v4l2sink device=/dev/video1
 ```
-Framerate can be anyone (60, 30, 15, 10, 5, any other).<br/>
+When producing frames to v4l2sink, framerate can differ from framerate of the original video file. It can be set freely (60, 30, 15, 10, 5 or any other). This allows to produce different framerates with the same frame set.<br/>
 Decoding YUV frames does not consume much CPU time. But YUV frames consumes much disk space and memory.
 
 
