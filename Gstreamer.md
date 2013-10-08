@@ -39,7 +39,7 @@ Use frames as infinite producer:
 ```
 gst-launch -v multifilesrc location=test/%05d.png loop=1 caps="image/png,framerate=30/1" ! pngdec ! ffmpegcolorspace ! "video/x-raw-yuv,format=(fourcc)YUY2" ! videorate ! v4l2sink device=/dev/video1
 ```
-Framerate on decoding can be anyone.<br/>
+Framerate can be anyone (60, 30, 15, 10, 5, any other).<br/>
 Decoding PNG can consume much CPU time. To reduce the load on the processor use raw YUV frames.
 
 ### Separate YUV frames as infinite producer
@@ -53,8 +53,7 @@ Use frames as infinite producer:
 ```
 gst-launch -v multifilesrc location=test/%05d.yuv loop=1 caps="video/x-raw-yuv,width=640,height=480,framerate=30/1,format=(fourcc)YUY2" ! videorate ! v4l2sink device=/dev/video1
 ```
-
-Framerate on decoding can be anyone.<br/>
+Framerate can be anyone (60, 30, 15, 10, 5, any other).<br/>
 Decoding YUV frames does not consume much CPU time. But YUV frames consumes much disk space and memory.
 
 
