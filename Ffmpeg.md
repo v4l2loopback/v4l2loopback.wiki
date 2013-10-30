@@ -2,7 +2,7 @@
 
 ## producer
 Pushing in real time (``-re``) a video test source to the ```/dev/video1``` V4L2 device:
-```ffmpeg -re -lavfi testsrc -f v4l2 /dev/video1```
+```ffmpeg -re -i testsrc.avi -f v4l2 /dev/video1```
 
 If you have an older FFmpeg version, you can rely on GStreamer: this is a dummy producer using GStreamer, forcing the format to I420 (i'm not sure whether this is needed, probably not)  
 ```gst-launch -v videotestsrc ! "video/x-raw-yuv,width=640,height=360,framerate=30/1,format=(fourcc)I420" ! v4l2sink device=/dev/video1```
