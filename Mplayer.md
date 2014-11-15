@@ -35,3 +35,9 @@ and then use the producer above (mplayer with yuv4mpeg) but with the scaling fil
 where you replace ```movie.mp4``` with the name of your video file. And replace ```/dev/video0``` with your loopback device.
 
 This was mentioned in https://github.com/umlaeute/v4l2loopback/issues/8
+
+### debian 7
+Another working solution. May solve problems with colorspace:
+mkfifo /tmp/pipe
+in first terminal: mplayer -vo yuv4mpeg:file=/tmp/pipe <file to play>
+in second terminal: mencoder /tmp/pipe -nosound -noskip -ovc raw -vf scale=640:480,format=yuy2 -of rawvideo -rawvideo w=640:h=360:format=yuy2 -cache 8192 -o /dev/video0
