@@ -38,6 +38,9 @@ This was mentioned in https://github.com/umlaeute/v4l2loopback/issues/8
 
 ### debian 7
 Another working solution. May solve problems with colorspace:
-mkfifo /tmp/pipe
-in first terminal: mplayer -vo yuv4mpeg:file=/tmp/pipe <file to play>
-in second terminal: mencoder /tmp/pipe -nosound -noskip -ovc raw -vf scale=640:480,format=yuy2 -of rawvideo -rawvideo w=640:h=360:format=yuy2 -cache 8192 -o /dev/video0
+
+    mkfifo /tmp/pipe
+
+    in first terminal: mplayer -vo yuv4mpeg:file=/tmp/pipe <file to play>
+
+    in second terminal: mencoder /tmp/pipe -nosound -noskip -ovc raw -vf scale=640:480,format=yuy2 -of rawvideo -rawvideo w=640:h=360:format=yuy2 -cache 8192 -o /dev/video0
