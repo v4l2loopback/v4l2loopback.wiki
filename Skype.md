@@ -8,3 +8,11 @@ luckily, it seems that things have improved since i last checked, and when i tri
 `dev/video1` is my v4l2loopback device, and i'm only using a test-video here.
 
 people found that forcing the colorspace to "YUV2" is important if you want skype to be able to read the video. for an explanation check the [[Colorspace Issues]] page.
+
+## Sending a desktop capture through skype
+
+You can use `ffmpeg` to use your desktop (or part of it) as producer. If you want to use skype as consumer, you need to make ffmpeg use a pixel format supported by skype. The following works for me:
+
+`ffmpeg -f x11grab -s 640x480 -i :0.0+10,20   -vf format=pix_fmts=yuv420p   -f v4l2 /dev/video1`
+
+(In this example, 640x480 is the size of the capture area and +10,20 is the offset.)
