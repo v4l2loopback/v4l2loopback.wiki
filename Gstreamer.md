@@ -1,5 +1,8 @@
-some simple gstreamer examples (assuming that the v4l2loopback-device is /dev/video1)  
-you might need to upgrade to a recent version of GStreamer (>=0.10.27) for full support (note that version of Ubuntu-Maverick (0.10.25) might be too old)
+Some simple gstreamer examples (assuming that the v4l2loopback-device is `/dev/video1`).
+
+#### note on `GStreamer-1.0`
+`v4l2loopback` is known to work good with `GStreamer-0.10` (>=0.10.27),
+but there appear to be some problems with `GStreamer-1.0`. See below.
 
 # test
 feed a test image to a loopback device and read it
@@ -59,3 +62,18 @@ Decoding YUV frames does not consume much CPU time. But YUV frames consumes much
 
 ## consumer
 ```$ gst-launch v4l2src device=/dev/video1 ! xvimagesink```
+
+# GStreamer-1.0
+Writing data to a `v4l2loopback` device with GStreamer-1.0, is sometimes challenging.
+You might need to add a `tee` element just before the `v4l2sink` to enforce a buffer copy (See #116).
+E.g.:
+
+~~~bash
+gst-launch-1.0 filesrc location=$FILENAME \
+  ! "video/x-raw, format=YUY2, interlace-mode=interleaved" \
+  ! decodebin \
+  ! videoconvert \
+  !  "video/x-raw, format=YUY2, interlace-mode=progressive" \
+  ! tee \
+  ! v4l2sink
+~~~
