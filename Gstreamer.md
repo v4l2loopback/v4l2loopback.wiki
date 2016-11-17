@@ -65,7 +65,7 @@ Decoding YUV frames does not consume much CPU time. But YUV frames consumes much
 
 # GStreamer-1.0
 Writing data to a `v4l2loopback` device with GStreamer-1.0, is sometimes challenging.
-You might need to add a `tee` element just before the `v4l2sink` to enforce a buffer copy (See #116).
+You might need to add a `tee` element just before the `v4l2sink` to enforce a buffer copy (See (#116)[https://github.com/umlaeute/v4l2loopback/issues/116]).
 E.g.:
 
 ~~~bash
@@ -75,5 +75,5 @@ gst-launch-1.0 filesrc location=$FILENAME \
   ! videoconvert \
   !  "video/x-raw, format=YUY2, interlace-mode=progressive" \
   ! tee \
-  ! v4l2sink
+  ! v4l2sink /dev/video1
 ~~~
