@@ -67,3 +67,14 @@ Decoding YUV frames does not consume much CPU time. But YUV frames consume much 
 
 #### NOTE
 This last example (raw YUV-frames) doesn't really work yet with Gstreamer-1.0 ...
+
+## "Internal data flow error. / reason not-negotiated (-4)"
+If you get the famous *Internal data flow error* when using GStreamer as a producer, you might want to add a `tee` element (to work around a bug in the current v4l2loopback (as of writing `0.10.0`):
+
+    gst-launch-1.0 -v videotestsrc ! tee ! v4l2sink device=/dev/video1
+
+With even newer GStreamer (>=1.14), this is supposed to no longer work and you could try this instead:
+
+    gst-launch-1.0 -v videotestsrc ! identity drop-allocation=1 ! v4l2sink device=/dev/video1
+
+See also [issue #83](https://github.com/umlaeute/v4l2loopback/issues/83)
