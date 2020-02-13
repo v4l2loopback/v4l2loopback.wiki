@@ -44,3 +44,33 @@ A: Latest package v4l2loopback-dkms can be downloaded for example here: <br/>
 https://launchpad.net/ubuntu/+source/v4l2loopback <br/>
 Or you can use this PPA: <br/>
 https://launchpad.net/~rayanayar/+archive/v4l2loopback <br/>
+
+### Q: I get `SSL error` when building the kernel module. What sould I do?
+
+When running `make`, I get errors like the following:
+
+~~~
+make -C /lib/modules/uname -r/build M=/home/me/src/v4l2loopback modules_install
+make[1]: Entering directory '/usr/src/linux-headers-5.0.0-0'
+INSTALL /home/me/src/v4l2loopback/v4l2loopback.ko
+At main.c:160:
+
+    SSL error:02001002:system library:fopen:No such file or directory: ../crypto/bio/bss_file.c:72
+    SSL error:2006D080:BIO routines:BIO_new_file:no such file: ../crypto/bio/bss_file.c:79
+    sign-file: certs/signing_key.pem: No such file or directory
+    DEPMOD 5.0.0-0
+    Warning: modules_install: missing 'System.map' file. Skipping depmod.
+    make[1]: Leaving directory '/usr/src/linux-headers-5.0.0-0'
+~~~
+
+A: you can safely ignore these "errors" (they only say, that the kernel-module could not be cryptographically signed).
+
+To check whether the build actually succeeded, check the exit code of the build process. It should be `0`:
+
+~~~
+$ make
+[...]
+$ echo $?
+0
+$
+~~~
