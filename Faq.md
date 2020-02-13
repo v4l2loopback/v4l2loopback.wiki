@@ -1,7 +1,7 @@
 Frequently Asked Questions for the v4l2loopback kernel module
 ***
 
-Q: I need to use several loopback devices simultaneously. How?
+### Q: I need to use several loopback devices simultaneously. How?
 
 A: use the 'devices' module parameter. e.g. 
 ```# modprobe v4l2loopback devices=3``` 
@@ -9,31 +9,31 @@ will create 3 loopback devices
 
 ---
 
-Q: How can I use mplayer to write to a v4l2loopback device?
+### Q: How can I use mplayer to write to a v4l2loopback device?
 
 A: Please refer to the [[MPlayer]] examples to see how to do that.
 
 ---
 
-Q: How can i use a virtual webcam with flash in a browser with v4l2loopback devices?
+### Q: How can i use a virtual webcam with flash in a browser with v4l2loopback devices?
 
 A: Please refer to the [[MPlayer]] examples to see how to do that.
 
 ---
 
-Q: How can i use skype with v4l2loopback devices?
+### Q: How can i use skype with v4l2loopback devices?
 
 A: Please refer to the [[Skype]] examples to see how to do that.
 
 ---
 
-Q: Why doesn't v4l2loopback rescale/convert the videoframes to the format i desire?
+### Q: Why doesn't v4l2loopback rescale/convert the videoframes to the format I desire?
 
 A: `v4l2loopback` is a kernel-module and thus runs in kernel-space. while you can do many a-thing in kernel-space that you cannot do in user-space, there are also some things that you only do in user-space (like using a dynamic library). what's more there are things that you shouldn't do in the privileged kernel-space (mostly all the things that you can easily do in user-space). scaling images and converting between colorspaces, is something that should be done in user-space, and thus cannot be done in the v4l2loopback module. See also [[Colorspace Issues]].
 
 ---
 
-Q: Where can I get packages for Ubuntu with the latest version?
+### Q: Where can I get packages for Ubuntu with the latest version?
 
 A: Latest package v4l2loopback-dkms can be downloaded for example here: <br/>
 https://launchpad.net/ubuntu/+source/v4l2loopback <br/>
