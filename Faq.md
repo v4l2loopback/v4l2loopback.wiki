@@ -1,6 +1,8 @@
 Frequently Asked Questions for the v4l2loopback kernel module
 ***
 
+## Usage
+
 ### Q: I need to use several loopback devices simultaneously. How?
 
 A: use the 'devices' module parameter. e.g. 
@@ -32,6 +34,9 @@ A: Please refer to the [[Skype]] examples to see how to do that.
 A: `v4l2loopback` is a kernel-module and thus runs in kernel-space. while you can do many a-thing in kernel-space that you cannot do in user-space, there are also some things that you only do in user-space (like using a dynamic library). what's more there are things that you shouldn't do in the privileged kernel-space (mostly all the things that you can easily do in user-space). scaling images and converting between colorspaces, is something that should be done in user-space, and thus cannot be done in the v4l2loopback module. See also [[Colorspace Issues]].
 
 ---
+
+
+## Installation
 
 ### Q: Where can I get packages for Ubuntu with the latest version?
 
