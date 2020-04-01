@@ -45,7 +45,7 @@ https://launchpad.net/ubuntu/+source/v4l2loopback <br/>
 Or you can use this PPA: <br/>
 https://launchpad.net/~rayanayar/+archive/v4l2loopback <br/>
 
-### Q: I get `SSL error` when building the kernel module. What sould I do?
+### Q: I get `SSL error` when building the kernel module. What should I do?
 
 When running `make`, I get errors like the following:
 
