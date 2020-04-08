@@ -13,14 +13,17 @@ If you have an older FFmpeg version, you can rely on GStreamer: this is a dummy 
 this encodes the v4l2loopback output into a flash video and writes it to /tmp/flash.flv  
 ```ffmpeg -f video4linux2 -s 640x360 -i /dev/video1 -r 30 -vcodec libx264 -vpre placebo -b 800k -coder 0 -g 2 -bf 0 -ab 64k -f flv /tmp/flash.flv```
 
+
 # Using the Raspberry PI camera as a network webcam
 Your boss wants you in a webex but you have no camera available, but a raspberrypi + camera module (CSI)? No problem. Build up a network webcam in a minute. With ffmpeg + v4l2loopback.
 
 ## Bring the raspberrypi camera on track (Camera server)
 To stream the camera data (raw h264 stream, 1280x720 and 1MBit/s) over network just use the raspivid command:
-```raspivid -t 0 -hf -fps 30 -w 1280 -h 720 -b 1000000 -l -o tcp://0.0.0.0:5000```
-
+```
+raspivid -t 0 -hf -fps 30 -w 1280 -h 720 -b 1000000 -l -o tcp://0.0.0.0:5000
+```
 So, a tcp server is now ready to deliver our data.
+
 
 ## Bring up ffmpeg with v4l2loopback (Client which receives video feed)
 ### v4l2loopback config
