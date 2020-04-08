@@ -22,7 +22,7 @@ To stream the camera data (raw h264 stream, 1280x720 and 1MBit/s) over network j
 ```
 raspivid -t 0 -hf -fps 30 -w 1280 -h 720 -b 1000000 -l -o tcp://0.0.0.0:5000
 ```
-So, a tcp server is now ready to deliver our data.
+So, a tcp server is now ready to deliver our data. If you do not want to limit the h264 data bandwidth, just omit the -b parameter.
 
 
 ## Bring up ffmpeg with v4l2loopback (Client which receives video feed)
@@ -39,3 +39,10 @@ Now comes the final step. We will receive the stream from network and writing it
 ffmpeg -f h264 -i tcp://RASPICAM:5000 -f v4l2 -pix_fmt yuv420p /dev/video0
 ```
 Set RASPICAM to your hostname/ip of the raspberrypi with the camera.
+
+### BONUS: Let your graphics card do the hard work (NVIDIA with VDPAU)
+To offload h264 graphics decoding to your graphics card via VDPAU you can do this:
+```
+ffmpeg -f h264 -hwaccel vdpau -i tcp://goldeneye:5000 -f v4l2 -pix_fmt yuv420p /dev/video0
+```
+Your graphics card will now do the hard work. Check in top/htop if you have less load on your ffmpeg task.
