@@ -46,3 +46,6 @@ To offload h264 graphics decoding to your graphics card via VDPAU you can do thi
 ffmpeg -f h264 -hwaccel vdpau -i tcp://goldeneye:5000 -f v4l2 -pix_fmt yuv420p /dev/video0
 ```
 Your graphics card will now do the hard work. Check in top/htop if you have less load on your ffmpeg task.
+
+## Conclusion
+For me this works in the end with both firefox (74.0.1 (64-bit)) and chromium (80.0.3987.149 (Official Build) Arch Linux (64-Bit)). To test it you can use https://webcamtests.com.
