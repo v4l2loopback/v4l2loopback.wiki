@@ -1,17 +1,17 @@
-It seems that many people use v4l2loopback with skype.
-now skype has (or had) a somewhat broken v4l2-implementation, which unfortunately made it sometimes a bit quirky, to use it with a v4l2loopback device.
+It seems that many people use v4l2loopback with Skype.
+now Skype has (or had) a somewhat broken v4l2-implementation, which unfortunately made it sometimes a bit quirky, to use it with a v4l2loopback device.
 
-luckily, it seems that things have improved since i last checked, and when i tried it today (using "skype-4.0.0.8" for Debian/32bit) it worked out-of the box using a video-signal i produced with gstreamer:
+Luckily, it seems that things have improved since i last checked, and when i tried it today (using "skype-4.0.0.8" for Debian/32bit) it worked out-of the box using a video-signal i produced with gstreamer:
 
 `gst-launch videotestsrc ! ffmpegcolorspace ! "video/x-raw-yuv,format=(fourcc)YUY2" ! v4l2sink device=/dev/video1`
 
-`dev/video1` is my v4l2loopback device, and i'm only using a test-video here.
+`dev/video1` is my v4l2loopback device, and I'm only using a test-video here.
 
-people found that forcing the colorspace to "YUV2" is important if you want skype to be able to read the video. for an explanation check the [[Colorspace Issues]] page.
+People found that forcing the colorspace to "YUV2" is important if you want Skype to be able to read the video. for an explanation check the [[Colorspace Issues]] page.
 
-## Sending a desktop capture through skype
+## Sending a desktop capture through Skype
 
-You can use `ffmpeg` to use your desktop (or part of it) as producer. If you want to use skype as consumer, you need to make ffmpeg use a pixel format supported by skype. The following works for me:
+You can use `ffmpeg` to use your desktop (or part of it) as producer. If you want to use Skype as consumer, you need to make ffmpeg use a pixel format supported by Skype. The following works for me:
 
 `ffmpeg -f x11grab -s 640x480 -i :0.0+10,20   -vf format=pix_fmts=yuv420p   -f v4l2 /dev/video1`
 
