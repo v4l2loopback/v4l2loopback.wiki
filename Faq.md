@@ -11,19 +11,19 @@ will create 3 loopback devices
 
 ---
 
-### Q: How can I use mplayer to write to a v4l2loopback device?
+### Q: How can I use MPlayer to write to a v4l2loopback device?
 
 A: Please refer to the [[MPlayer]] examples to see how to do that.
 
 ---
 
-### Q: How can i use a virtual webcam with flash in a browser with v4l2loopback devices?
+### Q: How can I use a virtual webcam with flash in a browser with v4l2loopback devices?
 
 A: Please refer to the [[MPlayer]] examples to see how to do that.
 
 ---
 
-### Q: How can i use skype with v4l2loopback devices?
+### Q: How can i use Skype with v4l2loopback devices?
 
 A: Please refer to the [[Skype]] examples to see how to do that.
 
@@ -63,7 +63,7 @@ At main.c:160:
     make[1]: Leaving directory '/usr/src/linux-headers-5.0.0-0'
 ~~~
 
-A: you can safely ignore these "errors" (they only say, that the kernel-module could not be cryptographically signed).
+A: You can safely ignore these "errors" (they only say, that the kernel-module could not be cryptographically signed).
 
 To check whether the build actually succeeded, check the exit code of the build process. It should be `0`:
 
