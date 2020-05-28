@@ -12,3 +12,4 @@
   - [[MPlayer]]
   - [[Skype]]
   - [[Proce55ing]]
+  - [[gPhoto2]]
