@@ -5,14 +5,15 @@ To stream the output of OBS into a v4l2loopback device for use as a virtual webc
 
 To add the video4l2 sink to OBS install this plugin:
 
-`sudo apt install qtbase5-dev`
-`git clone --recursive https://github.com/obsproject/obs-studio.git`
-`git clone https://github.com/CatxFish/obs-v4l2sink.git`
-`cd obs-v4l2sink`
-`mkdir build && cd build`
-`cmake -DLIBOBS_INCLUDE_DIR="../../obs-studio/libobs" -DCMAKE_INSTALL_PREFIX=/usr ..`
-`make -j4`
-`sudo make install`
+    sudo apt install qtbase5-dev
+    git clone --recursive https://github.com/obsproject/obs-studio.git
+    git clone https://github.com/CatxFish/obs-v4l2sink.git
+    cd obs-v4l2sink
+    mkdir build && cd build
+    cmake -DLIBOBS_INCLUDE_DIR="../../obs-studio/libobs" -DCMAKE_INSTALL_PREFIX=/usr ..
+    make -j4
+    sudo make install
 
+In OBS, go to `Menu -> Tools -> V4lsinkProperties` and activate the sink
 
 [Source](https://srcco.de/posts/using-obs-studio-with-v4l2-for-google-hangouts-meet.html)
