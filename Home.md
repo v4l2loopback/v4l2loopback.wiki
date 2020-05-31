@@ -14,3 +14,4 @@
   - [[OBS Studio]] Stream OBS output to video-conferencing software
   - [[Skype]] (historic)
   - [[Processing]] (unresolved question)
+  - [[Multiple Devices]] Example for multiple loopback devices
