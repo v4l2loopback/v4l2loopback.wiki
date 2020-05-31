@@ -1,4 +1,4 @@
-Skype works without quirks by now, the following information is purely historic:
+**Skype works without quirks by now, the following information is purely historic:**
 
 
 Skype had a somewhat broken v4l2-implementation, which unfortunately made it sometimes a bit quirky, to use it with a v4l2loopback device.
