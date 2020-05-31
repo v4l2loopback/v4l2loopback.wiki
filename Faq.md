@@ -1,6 +1,23 @@
 Frequently Asked Questions for the v4l2loopback kernel module
 ***
 
+## Looking for Help
+
+### Q: I can't get it to run.
+
+**A:** Please read the documentation carefully: while it is not very long, it does
+contain some information that might help fixing your problem.
+
+This FAQ and the wiki should provide some information as well :-)
+
+### Q: I still can't get it to run. Is there a support forum?
+
+**A:** If you have general questions or problems, please use the `v4l2loopback` tag on Stack Overflow:
+https://stackoverflow.com/questions/tagged/v4l2loopback
+
+The **issue tracker** is ill-suited for general help. Please do not use it.
+
+
 ## Usage
 
 ### Q: I need to use several loopback devices simultaneously. How?
