@@ -14,6 +14,6 @@ To add the video4l2 sink to OBS install this plugin:
     make -j4
     sudo make install
 
-In OBS, go to `Menu -> Tools -> V4lsinkProperties` and activate the sink
+In OBS, go to `Menu → Tools → V4lsinkProperties` and activate the sink
 
 [Source](https://srcco.de/posts/using-obs-studio-with-v4l2-for-google-hangouts-meet.html)
