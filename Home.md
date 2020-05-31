@@ -10,6 +10,7 @@
   - [[GStreamer]]  
   - [[FFmpeg]]  
   - [[MPlayer]]
+  - [[OBS Studio]]
   - [[Skype]]
   - [[Processing]]
-  - [[gPhoto2]]
+  - [[gPhoto2]] Stream video preview from camera
