@@ -5,33 +5,33 @@ Frequently Asked Questions for the v4l2loopback kernel module
 
 ### Q: I need to use several loopback devices simultaneously. How?
 
-A: use the 'devices' module parameter. e.g. 
-```# modprobe v4l2loopback devices=3``` 
+**A:** use the 'devices' module parameter. e.g.
+```# modprobe v4l2loopback devices=3```
 will create 3 loopback devices. Make sure producers and consumers stream to/from the appropriate devices. Please refer to the [[Multiple Devices]] example to see how to do that.
 
 ---
 
 ### Q: How can I use MPlayer to write to a v4l2loopback device?
 
-A: Please refer to the [[MPlayer]] examples to see how to do that.
+**A:** Please refer to the [[MPlayer]] examples to see how to do that.
 
 ---
 
 ### Q: How can I use a virtual webcam with flash in a browser with v4l2loopback devices?
 
-A: Please refer to the [[MPlayer]] examples to see how to do that.
+**A:** Please refer to the [[MPlayer]] examples to see how to do that.
 
 ---
 
 ### Q: How can i use Skype with v4l2loopback devices?
 
-A: Please refer to the [[Skype]] examples to see how to do that.
+**A:** Please refer to the [[Skype]] examples to see how to do that.
 
 ---
 
 ### Q: Why doesn't v4l2loopback rescale/convert the videoframes to the format I desire?
 
-A: `v4l2loopback` is a kernel-module and thus runs in kernel-space. while you can do many a-thing in kernel-space that you cannot do in user-space, there are also some things that you only do in user-space (like using a dynamic library). what's more there are things that you shouldn't do in the privileged kernel-space (mostly all the things that you can easily do in user-space). scaling images and converting between colorspaces, is something that should be done in user-space, and thus cannot be done in the v4l2loopback module. See also [[Colorspace Issues]].
+**A:** `v4l2loopback` is a kernel-module and thus runs in kernel-space. while you can do many a-thing in kernel-space that you cannot do in user-space, there are also some things that you only do in user-space (like using a dynamic library). what's more there are things that you shouldn't do in the privileged kernel-space (mostly all the things that you can easily do in user-space). scaling images and converting between colorspaces, is something that should be done in user-space, and thus cannot be done in the v4l2loopback module. See also [[Colorspace Issues]].
 
 ---
 
@@ -40,7 +40,7 @@ A: `v4l2loopback` is a kernel-module and thus runs in kernel-space. while you ca
 
 ### Q: Where can I get packages for Ubuntu with the latest version?
 
-A: Latest package v4l2loopback-dkms can be downloaded for example here: <br/>
+**A:** Latest package v4l2loopback-dkms can be downloaded for example here: <br/>
 https://launchpad.net/ubuntu/+source/v4l2loopback <br/>
 Or you can use this PPA: <br/>
 https://launchpad.net/~rayanayar/+archive/v4l2loopback <br/>
@@ -63,7 +63,7 @@ At main.c:160:
     make[1]: Leaving directory '/usr/src/linux-headers-5.0.0-0'
 ~~~
 
-A: You can safely ignore these "errors" (they only say, that the kernel-module could not be cryptographically signed).
+**A:** You can safely ignore these "errors" (they only say, that the kernel-module could not be cryptographically signed).
 
 To check whether the build actually succeeded, check the exit code of the build process. It should be `0`:
 
