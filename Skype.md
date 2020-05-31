@@ -1,7 +1,9 @@
-It seems that many people use v4l2loopback with Skype.
-now Skype has (or had) a somewhat broken v4l2-implementation, which unfortunately made it sometimes a bit quirky, to use it with a v4l2loopback device.
+Skype works without quirks by now, the following information is purely historic:
 
-Luckily, it seems that things have improved since i last checked, and when i tried it today (using "skype-4.0.0.8" for Debian/32bit) it worked out-of the box using a video-signal i produced with gstreamer:
+
+Skype had a somewhat broken v4l2-implementation, which unfortunately made it sometimes a bit quirky, to use it with a v4l2loopback device.
+
+Luckily, it seems that things have improved since I last checked, and when I tried it today (using "skype-4.0.0.8" for Debian/32bit) it worked out-of the box using a video-signal I produced with gstreamer:
 
 `gst-launch videotestsrc ! ffmpegcolorspace ! "video/x-raw-yuv,format=(fourcc)YUY2" ! v4l2sink device=/dev/video1`
 
