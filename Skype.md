@@ -21,3 +21,5 @@ You can use `ffmpeg` to use your desktop (or part of it) as producer. If you wan
 `ffmpeg -f x11grab -s 640x480 -i :0.0+10,20   -vf format=pix_fmts=yuv420p   -f v4l2 /dev/video1`
 
 (In this example, 640x480 is the size of the capture area and +10,20 is the offset.)
+
+_In 2020 the produced image will be seen by Skype but looks scrambled_
