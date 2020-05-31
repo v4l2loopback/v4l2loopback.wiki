@@ -10,7 +10,7 @@
   - [[GStreamer]]  
   - [[FFmpeg]]  
   - [[MPlayer]]
-  - [[OBS Studio]]
-  - [[Skype]]
-  - [[Processing]]
   - [[gPhoto2]] Stream video preview from camera
+  - [[OBS Studio]] Stream OBS output to video-conferencing software
+  - [[Skype]] (historic)
+  - [[Processing]] (unresolved question)
