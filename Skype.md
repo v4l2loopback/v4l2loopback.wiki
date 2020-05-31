@@ -9,7 +9,7 @@ _(Skype version in 2020: 8.60.0.76)_
 
 `gst-launch videotestsrc ! ffmpegcolorspace ! "video/x-raw-yuv,format=(fourcc)YUY2" ! v4l2sink device=/dev/video1`
 
-_In 2020, invoked with gst-launch-1.0 this command gives: `GStreamer-WARNING **: 15:29:22.556: 0.10-style raw video caps are being created. Should be video/x-raw,format=(string).. now.`
+_In 2020, invoked with `gst-launch-1.0` this command gives: `GStreamer-WARNING **: 15:29:22.556: 0.10-style raw video caps are being created. Should be video/x-raw,format=(string).. now.`
 `WARNING: erroneous pipeline: no element "ffmpegcolorspace"`_
 
 `dev/video1` is my v4l2loopback device, and I'm only using a test-video here.
