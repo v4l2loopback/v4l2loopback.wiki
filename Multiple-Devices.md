@@ -2,7 +2,7 @@ In the case you need multiple loopback connections of producer and consumer pair
 
 You want to stream the preview from a DLSR camera as an input for OBS (as described in [[gPhoto2]]) and at the same time stream the output of OBS as a virtual camera to be accessible in a videoconferencing solution (as described in [[OBS Studio]]).
 
-First load the v4l2loopback kernel module and run two devices like this:
+First load the v4l2loopback kernel module and create two devices like this:
 
     sudo modprobe v4l2loopback devices=2 video_nr=10,9 card_label="OBS Output","Canon 5D" exclusive_caps=1
 
