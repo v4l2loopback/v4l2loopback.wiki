@@ -7,6 +7,9 @@ Luckily, it seems that things have improved since I last checked, and when I tri
 
 `gst-launch videotestsrc ! ffmpegcolorspace ! "video/x-raw-yuv,format=(fourcc)YUY2" ! v4l2sink device=/dev/video1`
 
+_In 2020, invokecd with gst-launch-1.0 this command gives: GStreamer-WARNING **: 15:29:22.556: 0.10-style raw video caps are being created. Should be video/x-raw,format=(string).. now.
+WARNING: erroneous pipeline: no element "ffmpegcolorspace"_
+
 `dev/video1` is my v4l2loopback device, and I'm only using a test-video here.
 
 People found that forcing the colorspace to "YUV2" is important if you want Skype to be able to read the video. for an explanation check the [[Colorspace Issues]] page.
