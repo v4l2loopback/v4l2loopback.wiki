@@ -7,7 +7,7 @@ Frequently Asked Questions for the v4l2loopback kernel module
 
 A: use the 'devices' module parameter. e.g. 
 ```# modprobe v4l2loopback devices=3``` 
-will create 3 loopback devices. Make sure producers and consumers stream to/from the appropriate devices. Example: [[Multiple Devices]]
+will create 3 loopback devices. Make sure producers and consumers stream to/from the appropriate devices. Please refer to the [[Multiple Devices]] example to see how to do that.
 
 ---
 
