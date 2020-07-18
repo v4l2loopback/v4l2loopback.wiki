@@ -5,7 +5,18 @@ To stream the output of OBS into a v4l2loopback device for use as a virtual webc
 
 To add the video4l2 sink to OBS install this plugin:
 
+First, add dependencies:
+
+## Debian
+
     sudo apt install qtbase5-dev
+
+## Fedora
+
+    sudo dnf install qt5-qtbase-devel obs-studio-devel
+
+Then build:
+
     git clone --recursive https://github.com/obsproject/obs-studio.git
     git clone https://github.com/CatxFish/obs-v4l2sink.git
     cd obs-v4l2sink
