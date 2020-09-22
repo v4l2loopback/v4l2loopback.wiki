@@ -1,4 +1,4 @@
-**Skype works without quirks by now, the following information is purely historic:**
+**Skype works without quirks by now ([up to 720p for some](https://github.com/CatxFish/obs-v4l2sink/issues/50)); the following information is purely historic:**
 
 
 Skype had a somewhat broken v4l2-implementation, which unfortunately made it sometimes a bit quirky, to use it with a v4l2loopback device.
