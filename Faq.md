@@ -13,7 +13,7 @@ This FAQ and the wiki should provide some information as well :-)
 ### Q: I still can't get it to run. Is there a support forum?
 
 **A:** If you have general questions or problems, please use the `v4l2loopback` tag on Stack Overflow:
-https://stackoverflow.com/questions/tagged/v4l2loopback
+https://unix.stackexchange.com/questions/tagged/v4l2loopback
 
 The **issue tracker** is ill-suited for general help. Please do not use it.
 
