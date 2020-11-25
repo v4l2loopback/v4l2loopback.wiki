@@ -17,3 +17,9 @@ The goal was to show a prerecorded video and do live Q&A (with camera)
 - firefox/ show content (i played an existing video from peertube in Firefox)
 - PulseAudio Volume/ Obs Monitor : notmutted, not locked , 110%
 
+Then I am joining the WebRTC conference (ie: jitsi)
+
+- camera to share : dummy video device 0x0000
+- microphone to share : Monitor of Buildin Audio analog stereo
+
+
