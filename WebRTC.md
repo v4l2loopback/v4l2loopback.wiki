@@ -1,8 +1,12 @@
-Here are some notes for webinars.
+Here are some notes for webinars software
+
+The goal was to show a prerecorded video and do live Q&A (with camera)
+
+If this document is incomplete of unclear feel free to contact @rzr
+
 
 Contact: https://purl.org/rzr/
 
-The goal was to show a prerecorded video and do live Q&A (with camera)
 
 
 - I used GNU/Linux Ubuntu 20.10 on X11
