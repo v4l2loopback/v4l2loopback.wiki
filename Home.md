@@ -15,4 +15,4 @@
   - [[Skype]] (historic)
   - [[Processing]] (unresolved question)
   - [[Multiple Devices]] Example for multiple loopback devices
-  - [[Firefox]] (for webrtc video conf)
+  - [[WebRTC]] (for video conf software)
