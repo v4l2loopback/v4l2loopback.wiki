@@ -1,3 +1,15 @@
+# OBS Studio 26.1 and above
+You don't have to build a specific plugin anymore. Everything needed is available.
+You just have to load the v4l2loopback module 
+
+`modprobe v4l2loopback devices=1 video_nr=10 card_label="OBS Cam" exclusive_caps=1`
+
+and press the "Start Virtual Camera" button in OBS Studio.
+
+If you have multiple v4l2loopback devices, OBS take the first one as it's virtual camera. It looks like you cannot change that.
+
+# OBS Studio 26.0 and below
+
 To stream the output of OBS into a v4l2loopback device for use as a virtual webcam input in Skype, jitsi or any other videoconferencing solution follow these steps:
 
 
