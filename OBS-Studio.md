@@ -10,23 +10,26 @@ If you have multiple v4l2loopback devices, OBS take the first one as it's virtua
 
 ## Installing on Manjaro for Virtual Camera
 
+
 Install Linux headers first
 
 `$ sudo pacman -Syu linux-headers`
 
 Then choose the correct version for your Manjaro Kernel (System Information -> Kernel Version)
+
 (e.g. for Kernel Version 5.9 choose linux59-headers)
-Then reboot your system and install v4l2loopback-dkms via your Package Manager or Konsole
+
+Then reboot your system and install v4l2loopback-dkms via your Package Manager or Konsole.
+
+Note: You don't need to install v4l2loopback-utils as you'll also get a conflict-error when trying to install utils **and** dkms
 
 Without the correct Linux header you'll encounter a 'Missing kernel modules tree'-error upon installing v4l2loopback.
 
-You don't need to install v4l2loopback-utils as you'll also get a conflict-error when trying to install utils **and** dkms
-
-Then continue the installation for OBS Virtual Camera as stated on their [github page](https://github.com/snapcrafters/obs-studio#obs-virtual-camera). Don't use
+Then continue the installation for OBS Virtual Camera as stated on their [github page](https://github.com/snapcrafters/obs-studio#obs-virtual-camera). Don't use:
 
 ` sudo apt -y install v4l2loopback-dkms v4l2loopback-utils`
 
-As you already have that installed now. Just ignore this line.
+As you already have that installed now.
 
 After configuring v4l2loopback and OBS with those commands, your Virtual Camera should be up and running!
 
