@@ -8,6 +8,28 @@ and press the "Start Virtual Camera" button in OBS Studio.
 
 If you have multiple v4l2loopback devices, OBS take the first one as it's virtual camera. It looks like you cannot change that.
 
+## Installing on Manjaro for Virtual Camera
+
+Install Linux headers first
+
+`$ sudo pacman -Syu linux-headers`
+
+Then choose the correct version for your Manjaro Kernel (System Information -> Kernel Version)
+(e.g. for Kernel Version 5.9 choose linux59-headers)
+Then reboot your system and install v4l2loopback-dkms via your Package Manager or Konsole
+
+Without the correct Linux header you'll encounter a 'Missing kernel modules tree'-error upon installing v4l2loopback.
+
+You don't need to install v4l2loopback-utils as you'll also get a conflict-error when trying to install utils **and** dkms
+
+Then continue the installation for OBS Virtual Camera as stated on their [github page](https://github.com/snapcrafters/obs-studio#obs-virtual-camera). Don't use
+
+` sudo apt -y install v4l2loopback-dkms v4l2loopback-utils`
+
+As you already have that installed now. Just ignore this line.
+
+After configuring v4l2loopback and OBS with those commands, your Virtual Camera should be up and running!
+
 # OBS Studio 26.0 and below
 
 To stream the output of OBS into a v4l2loopback device for use as a virtual webcam input in Skype, jitsi or any other videoconferencing solution follow these steps:
