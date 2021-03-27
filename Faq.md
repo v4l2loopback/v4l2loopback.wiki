@@ -80,7 +80,7 @@ At main.c:160:
     make[1]: Leaving directory '/usr/src/linux-headers-5.0.0-0'
 ~~~
 
-**A:** You can safely ignore these "errors" (they only say, that the kernel-module could not be cryptographically signed).
+**A:** Most often, You can safely ignore these "errors" (they only say, that the kernel-module could not be cryptographically signed).
 
 To check whether the build actually succeeded, check the exit code of the build process. It should be `0`:
 
@@ -91,3 +91,8 @@ $ echo $?
 0
 $
 ~~~
+
+**A:** Sometimes these errors indicate a real problem, as some kernels will refuse to load modules that are not cryptographically signed.
+
+The easiest way to make the kernel recognize the module, is by building the module via the `dkms` framework.
+See the [DKMS section in the README](https://github.com/umlaeute/v4l2loopback#dkms) for instructions.
