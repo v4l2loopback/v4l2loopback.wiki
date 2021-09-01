@@ -96,3 +96,26 @@ $
 
 The easiest way to make the kernel recognize the module, is by building the module via the `dkms` framework.
 See the [DKMS section in the README](https://github.com/umlaeute/v4l2loopback#dkms) for instructions.
+
+
+### Q: When I try to load the v4l2loopback module in Linux, I get the following error:
+`modprobe: ERROR: could not insert 'v4l2loopback': Operation not permitted`
+`Lockdown: modprobe: unsigned module loading is restricted; see man kernel_lockdown.7`
+
+**A:** If you are running secure boot, that's most likely the reason you will see this error. Go through the following steps to see if it corrects the problem.
+
+(note the name OBS.priv, OBS.der, and /CN=OBS/ are the names I just gave it, you can call it whatever you want)
+
+The first six steps you only have to do once:
+
+1. openssl req -new -x509 -newkey rsa:2048 -keyout OBS.priv -outform DER -out OBS.der -nodes -days 36500 -subj "/CN=OBS/"
+2. sudo /usr/src/linux-headers-$(uname -r)/scripts/sign-file sha256 ./OBS.priv ./OBS.der $(modinfo -n v4l2loopback)
+3. tail $(modinfo -n v4l2loopback) | grep "Module signature appended"
+4. sudo mokutil --import OBS.der - you'll have to make a password at this step **REMEMBER IT!**
+5. Reboot; You will go through a MOK enrollment process in the BIOS; This is where you need the password from step 4.
+6. mokutil --test-key OBS.der (this just confirms it's enrolled)
+7. sudo /usr/src/linux-headers-$(uname -r)/scripts/sign-file sha256 ./OBS.priv ./OBS.der $(modinfo -n v4l2loopback)
+
+(Not sure if step 7 is needed the first time (since you do it in step 2), but I had it in my notes for another module with the same issue so I'm including it here.)
+
+Now every time there's a kernel update, or the v4l2loopback module is updated, you'll have to go through step 7 again and reboot.
