@@ -1,5 +1,5 @@
-# Loading the `v4l2loopback` module in a *Secure Boot* environment
-==================================================================
+Loading the `v4l2loopback` module in a *Secure Boot* environment
+================================================================
 
 If your system has *Secure Boot* enabled, it might refuse to load any unsigned kernel modules.
 
@@ -9,7 +9,7 @@ modprobe: ERROR: could not insert 'v4l2loopback': Operation not permitted
 Lockdown: modprobe: unsigned module loading is restricted; see man kernel_lockdown.7
 ~~~
 
-**A:** If you are running secure boot, that's most likely the reason you will see this error. Go through the following steps to see if it corrects the problem.
+Go through the following steps to see if it corrects the problem.
 
 (note the name `OBS.priv`, `OBS.der`, and `/CN=OBS/` are the names I just gave it, you can call it whatever you want)
 
