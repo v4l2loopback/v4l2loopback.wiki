@@ -16,3 +16,4 @@
   - [[Processing]] (unresolved question)
   - [[Multiple Devices]] Example for multiple loopback devices
   - [[WebRTC]] (for video conf software)
+  - [[Stream a still JPEG image]]
