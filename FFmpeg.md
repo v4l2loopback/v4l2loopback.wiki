@@ -74,6 +74,8 @@ Search online how to enable ADB for your specific Android version. Use `adb devi
 
 If you are running X11 you can also use FFmpeg to to select a region on the screen and then stream it to a v4l2 device (ffmpeg version needs to be somewhat recent):
 
+```sh
 ffmpeg -f x11grab -select_region 1 -show_region 1 -framerate 25 -i $DISPLAY -vf format=yuv420p -f v4l2 /dev/video0
+```
 
 [See the FFmpeg documentation](https://www.ffmpeg.org/ffmpeg-devices.html#x11grab).
