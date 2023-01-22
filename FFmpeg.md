@@ -48,4 +48,32 @@ ffmpeg -f h264 -hwaccel vdpau -i tcp://goldeneye:5000 -f v4l2 -pix_fmt yuv420p /
 Your graphics card will now do the hard work. Check in top/htop if you have less load on your ffmpeg task.
 
 ## Conclusion
-For me this works with both firefox (74.0.1 (64-bit)) and chromium (80.0.3987.149 (Official Build) Arch Linux (64-Bit)). To test if the virtual webcam is working in your browser, you can use https://webcamtests.com. By the time of writing there are no browsers available for linux which are doing accelerated video encoding. They (firefox, chromium) use a browser extension named openh264 from Cisco which is doing the h264 encoding in software. Additionally it looks like it is not possible to pass the raw h264 stream from the raspberrypi into the WebRTC framework. 
+For me this works with both firefox (74.0.1 (64-bit)) and chromium (80.0.3987.149 (Official Build) Arch Linux (64-Bit)). To test if the virtual webcam is working in your browser, you can use https://webcamtests.com. By the time of writing there are no browsers available for linux which are doing accelerated video encoding. They (firefox, chromium) use a browser extension named openh264 from Cisco which is doing the h264 encoding in software. Additionally it looks like it is not possible to pass the raw h264 stream from the raspberrypi into the WebRTC framework.
+
+# Using an Android device as a webcam
+
+## Over Wifi
+
+Similar to the RPI above also an Android device can be used a source for a network stream. Install [IP Webcam](https://play.google.com/store/apps/details?id=com.pas.webcam) and start it. Then you can connect to the IP address on port 8080:
+
+```sh
+ffmpeg -i http://<Android-IP>:8080/video -vf format=yuv420p -f v4l2 /dev/video0
+```
+
+## Over a USB cable
+
+Depending on the network connection, the IP Webcam might have a lot of latency an be quite choppy. If you activate ADB on the device, it is possible to tunnel the IP Webcam stream over a USB cable, which provides a more stable connection:
+
+```sh
+adb wait-for-usb-device && adb forward tcp:8080 tcp:8080 && ffmpeg -i http://127.0.0.1:8080/video -vf format=yuv420p -f v4l2 /dev/video0
+```
+
+Search online how to enable ADB for your specific Android version. Use `adb devices -l` to check for connected ADB devices.
+
+# Cast your screen as a virtual webcam
+
+If you are running X11 you can also use FFmpeg to to select a region on the screen and then stream it to a v4l2 device (ffmpeg version needs to be somewhat recent):
+
+ffmpeg -f x11grab -select_region 1 -show_region 1 -framerate 25 -i $DISPLAY -vf format=yuv420p -f v4l2 /dev/video0
+
+[See the FFmpeg documentation](https://www.ffmpeg.org/ffmpeg-devices.html#x11grab).
