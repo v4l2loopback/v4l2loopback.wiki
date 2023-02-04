@@ -17,11 +17,13 @@ The first six steps only need to be done once:
 
 1. `openssl req -new -x509 -newkey rsa:2048 -keyout OBS.priv -outform DER -out OBS.der -nodes -days 36500 -subj "/CN=OBS/"`
 2. `sudo /usr/src/linux-headers-$(uname -r)/scripts/sign-file sha256 ./OBS.priv ./OBS.der $(modinfo -n v4l2loopback)`
+_If you're using Fedora/RHEL/... you have to change `linux-headers-` to `kernels/`_
 3. `tail $(modinfo -n v4l2loopback) | grep "Module signature appended"` (confirm that the module is now signed)
 4. `sudo mokutil --import OBS.der` - you'll have to make a password at this step **REMEMBER IT!**
 5. *Reboot*; You will go through a MOK enrollment process in the BIOS; This is where you need the password from step 4.
 6. `mokutil --test-key OBS.der` (this just confirms it's enrolled)
 7. `sudo /usr/src/linux-headers-$(uname -r)/scripts/sign-file sha256 ./OBS.priv ./OBS.der $(modinfo -n v4l2loopback)`
+_If you're using Fedora/RHEL/... you have to change `linux-headers-` to `kernels/`_
 
 (Not sure if the last step is needed the first time (since you already do it in in the beginning), but I had it in my notes for another module with the same issue so I'm including it here.)
 
