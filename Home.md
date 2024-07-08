@@ -17,3 +17,4 @@
   - [[Multiple Devices]] Example for multiple loopback devices
   - [[WebRTC]] (for video conf software)
   - [[Stream a still JPEG image]]
+  - [[Constatus]] Stream and/or combine, filter video streams
