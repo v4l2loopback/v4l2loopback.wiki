@@ -40,7 +40,7 @@ sudo mokutil --import OBS.der
 mokutil --test-key OBS.der
 ~~~
 
-7. Perform Step 2 again. This step will need to be performed each time an update to either the kernel or v4l2loopback module is performed.
+7. Perform Step 2 again. This step will need to be performed, and the system rebooted, each time an update to either the kernel or v4l2loopback module is performed.
 
 (Not sure if the last step is needed the first time (since you already do it in in the beginning), but I had it in my notes for another module with the same issue so I'm including it here.)
 
