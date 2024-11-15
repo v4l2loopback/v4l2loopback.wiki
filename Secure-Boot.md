@@ -25,7 +25,7 @@ sudo /usr/src/linux-headers-$(uname -r)/scripts/sign-file sha256 ./OBS.priv ./OB
 
 3. Confirm the module has been signed. If `grep` does not return anything, the signing has failed and the first two steps should be repeated.
 ~~~
-tail $(modinfo -n v4l2loopback) | grep -a "Module signature appended" (confirm that the module is now signed)
+tail $(modinfo -n v4l2loopback) | grep -a "Module signature appended"
 ~~~
 
 4. Start the enrollment process for the new key you've created using `mokutil` - you'll have to make a password at this step **REMEMBER IT!**
