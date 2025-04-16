@@ -1,23 +1,6 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="137" height="20">
-    <linearGradient id="b" x2="0" y2="100%">
-        <stop offset="0" stop-color="#bbb" stop-opacity=".1"/>
-        <stop offset="1" stop-opacity=".1"/>
-    </linearGradient>
-    <mask id="anybadge_1">
-        <rect width="137" height="20" rx="3" fill="#fff"/>
-    </mask>
-    <g mask="url(#anybadge_1)">
-        <path fill="#555" d="M0 0h89v20H0z"/>
-        <path fill="#E05D44" d="M89 0h48v20H89z"/>
-        <path fill="url(#b)" d="M0 0h137v20H0z"/>
-    </g>
-    <g fill="#fff" text-anchor="middle" font-family="DejaVu Sans,Verdana,Geneva,sans-serif" font-size="11">
-        <text x="45.5" y="15" fill="#010101" fill-opacity=".3">Debian/woody</text>
-        <text x="44.5" y="14">Debian/woody</text>
-    </g>
-    <g fill="#fff" text-anchor="middle" font-family="DejaVu Sans,Verdana,Geneva,sans-serif" font-size="11">
-        <text x="114.0" y="15" fill="#010101" fill-opacity=".3">2.4.20</text>
-        <text x="113.0" y="14">2.4.20</text>
-    </g>
-</svg>
+<?xml version="1.0" encoding="UTF-8"?> <svg xmlns="http://www.w3.org/2000/svg" width="333" height="66">
+<style>.success {fill:#4C1} .skip {fill:#D3D3D3} .softfail {fill:#FE7D37} .failure {fill:#E05D44}</style> <g fill="#fff" text-anchor="left" font-family="DejaVu Sans,Verdana,Geneva,sans-serif" font-size="11"> <linearGradient id="b" x2="0" y2="100%"> <stop offset="0" stop-color="#bbb" stop-opacity=".1"/> <stop offset="1" stop-opacity=".1"/> </linearGradient>
+<g transform="translate(0 0)" mask="url(#anybadge_1)"> <path fill="#555" d="M0 0h148v20H0z"/> <path class="success" d="M148 0h185v20H148z"/> <path fill="url(#b)" d="M0 0h333v20H0z"/> <text x="9.0" y="15" fill="#010101" fill-opacity=".3">Alpine/3.20.1</text> <text x="8.0" y="14">Alpine/3.20.1</text> <text x="156.5" y="15" fill="#010101" fill-opacity=".3">6.12.1-0-edge</text> <text x="155.5" y="14">6.12.1-0-edge</text> </g>
+<g transform="translate(0 22)" mask="url(#anybadge_1)"> <path fill="#555" d="M0 0h148v20H0z"/> <path class="success" d="M148 0h185v20H148z"/> <path fill="url(#b)" d="M0 0h333v20H0z"/> <text x="9.0" y="15" fill="#010101" fill-opacity=".3">Alpine/3.20.1</text> <text x="8.0" y="14">Alpine/3.20.1</text> <text x="156.5" y="15" fill="#010101" fill-opacity=".3">6.6.87-0-lts</text> <text x="155.5" y="14">6.6.87-0-lts</text> </g>
+<g transform="translate(0 44)" mask="url(#anybadge_1)"> <path fill="#555" d="M0 0h148v20H0z"/> <path class="skip" d="M148 0h185v20H148z"/> <path fill="url(#b)" d="M0 0h333v20H0z"/> <text x="9.0" y="15" fill="#010101" fill-opacity=".3">Alpine/3.20.1</text> <text x="8.0" y="14">Alpine/3.20.1</text> <text x="156.5" y="15" fill="#010101" fill-opacity=".3">6.6.87-0-virt</text> <text x="155.5" y="14">6.6.87-0-virt</text> </g>
+</g> </svg>
