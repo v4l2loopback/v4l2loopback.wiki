@@ -1,6 +1,6 @@
 The build status of the current `main` branch, according to our [Continuous Integration](https://github.com/v4l2loopback/v4l2loopback/actions/workflows/kmod-compatibility-checks.yml?query=branch%3Amain)-action:
 
-![v4l2loopback builds with multiple kernels](../build-state.svg)
+![v4l2loopback builds with multiple kernels](build-state.svg)
 
 
 | state | explanation |
