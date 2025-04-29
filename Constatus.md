@@ -23,4 +23,4 @@ Create a configuration file that can contain something like:
                 };
     })
 
-There are other ways of incorperating video4linux loopback with Constatus. See the examples/ directory and/or the example constatus.cfg.
+There are other ways of incorporating video4linux loopback with Constatus. See the examples/ directory and/or the example constatus.cfg.

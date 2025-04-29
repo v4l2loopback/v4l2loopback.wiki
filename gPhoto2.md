@@ -13,6 +13,6 @@ gphoto2 --stdout --capture-movie | ffmpeg -i - -vf format=yuv420p -f v4l2 /dev/v
 
 This should work with [all the cameras listed here](http://www.gphoto.org/doc/remote/).
 
-You system might mount the camera automatically as a file system and then some gphoto2 commands outpout the error message "cannot claim device". In this case unmount the camera using your file browser or by running `gio mount -s gphoto2`.
+You system might mount the camera automatically as a file system and then some gphoto2 commands output the error message "cannot claim device". In this case unmount the camera using your file browser or by running `gio mount -s gphoto2`.
 
 Further information about [gPhoto2 can be found here](http://www.gphoto.org/doc/manual/using-gphoto2.html).
