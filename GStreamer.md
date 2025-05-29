@@ -3,7 +3,6 @@ Some simple GStreamer examples (assuming that the v4l2loopback-device is `/dev/v
 # Consumer
 ```$ gst-launch-1.0 v4l2src device=/dev/video1 ! xvimagesink```
 
-
 # Producer
 ## videotestsrc
 ```
@@ -16,6 +15,20 @@ gst-launch-1.0 -v videotestsrc pattern=snow ! "video/x-raw,width=640,height=480,
 gst-launch-1.0 -v videotestsrc pattern=ball ! "video/x-raw,width=800,height=600,framerate=30/1,format=YUY2" ! v4l2sink device=/dev/video1
 gst-launch-1.0 -v videotestsrc pattern=smpte horizontal-speed=1 ! "video/x-raw,width=1280,height=720,framerate=30/1,format=YUY2" ! v4l2sink device=/dev/video1
 ```
+
+## H264 passthrough
+```
+gst-launch-1.0 videotestsrc ! x264enc byte-stream=true ! "video/x-h264,width=1280,height=720" ! h264parse ! 'video/x-h264,stream-format=byte-stream' ! v4l2sink device=/dev/video1
+```
+
+Inserting more frequent key-frames may be desirable, e.g. set `key-int-max=30` as consumers can only start when they receive a key frame.
+
+The consumer would look like:
+```
+gst-launch-1.0 v4l2src device=/dev/video1 ! queue ! avdec_h264 ! videoconvert ! xvimagesink
+```
+
+NOTE: nvh264enc/dec may be a replacement for avdec_h264, but might require `repeat-sequence-headers=true` on the encoding side.
 
 ## Desktop capture as producer
 ```
