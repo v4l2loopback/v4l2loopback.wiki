@@ -20,3 +20,4 @@
   - [[WebRTC]] (for video conf software)
   - [[Stream a still JPEG image]]
   - [[Constatus]] Stream and/or combine, filter video streams
+  - [[libcamera/rpicam]] Transfer data from your Raspberry Pi camera to V4L-only software (such as Hyperion or HyperHDR)
